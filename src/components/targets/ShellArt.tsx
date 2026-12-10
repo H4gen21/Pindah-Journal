@@ -5,12 +5,12 @@ const KINDS = [
   { fill: "#ffc23d", stripe: "#ffe29a" }, // long cone
 ];
 
-export function ShellArt({ index, scale }: { index: number; scale: number }) {
+export function ShellArt({ index, scale, className = "h-[160px] w-full" }: { index: number; scale: number; className?: string }) {
   const k = KINDS[index % KINDS.length];
   const s = Math.max(0.6, Math.min(1.15, scale));
   const kind = index % 3;
   return (
-    <svg aria-hidden viewBox="0 -24 200 174" className="h-[160px] w-full">
+    <svg aria-hidden viewBox="0 -24 200 174" className={className}>
       <ellipse cx="100" cy="138" rx={70 * s} ry="7" fill="#f6dda8" />
       <g transform={`translate(100 ${136 - 60 * s}) scale(${s})`} stroke="#2a1719" strokeWidth={3.5 / s} strokeLinejoin="round">
         {kind === 0 && (

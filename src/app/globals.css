@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+/* Design tokens: one colour, one job (CLAUDE.md, Figma 5D72Hj2J2sHTjiKb2OBe5G) */
+@theme {
+  --color-koral: #ff6a4c;      /* primary button, one per screen */
+  --color-koral-tint: #ffe1d8;
+  --color-mentari: #ffc23d;    /* current step, active tab, Salin */
+  --color-mentari-tint: #fff1cc;
+  --color-lumut: #2e9e6a;      /* done, Sesuai, copied */
+  --color-lumut-tint: #d9f0e3;
+  --color-ubur: #8e7cff;       /* AI-made content */
+  --color-ubur-ink: #5b47e0;   /* Ubur text on white (contrast) */
+  --color-ubur-tint: #ebe7ff;
+  --color-laut: #0d5a63;       /* brand + step backgrounds, never buttons */
+  --color-ombak: #48c9c1;      /* secondary accent, charts */
+  --color-ombak-tint: #d3f1ee;
+  --color-busa: #eaf7f4;       /* work area */
+  --color-pasir: #f6dda8;      /* home background */
+  --color-tinta: #2a1719;      /* text + outline on touchables */
+  --color-tinta-soft: #6b5557; /* secondary text, >= 4.5:1 on white */
+  --color-garis: #e4dcd6;      /* thin info-only border */
+  --color-koral-ink: #b8371c;  /* Koral text on white (contrast) */
+
+  --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-tactile: 3px 3px 0 0 #2a1719;
+  --shadow-tactile-lg: 4px 5px 0 0 #2a1719;
+  --radius-card: 12px;
+}
+
+html {
+  color: var(--color-tinta);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-busa);
+}
+
+/* Touchable: 2 px Tinta outline + solid offset shadow */
+@utility touchable {
+  border: 2px solid var(--color-tinta);
+  box-shadow: var(--shadow-tactile);
+  transition: transform 80ms ease, box-shadow 80ms ease;
+  &:active:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 0 var(--color-tinta);
+  }
+}
+
+/* Info only: thin light border, no shadow */
+@utility info-card {
+  border: 1px solid var(--color-garis);
+  background: white;
+  border-radius: var(--radius-card);
+}
+
+/* Dotted work-area texture seen behind Figma web frames */
+@utility dotted {
+  background-image: radial-gradient(rgb(42 23 25 / 0.07) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-laut);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

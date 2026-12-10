@@ -14,9 +14,19 @@ export const pageLimit = (t: Target): number | null => {
   return typeof r?.value === "number" ? r.value : null;
 };
 
+/** Word-count range on the whole article, for targets that limit words instead of pages. */
+export const wordLimit = (t: Target): [number, number] | null => {
+  const r = t.rules.find((r) => r.attribute === "words.total" && r.operator === "between");
+  return Array.isArray(r?.value) && r.value.length === 2 ? (r.value as [number, number]) : null;
+};
+
 export const similarityLimit = (t: Target): string | null => {
   const r = t.rules.find((r) => r.attribute === "similarity");
-  return typeof r?.value === "string" ? r.value.replace("<=", "<").replace(/\s/g, "") : null;
+  if (typeof r?.value !== "string") return null;
+  const n = r.value.match(/(\d+)\s*%/)?.[1];
+  if (!n) return null;
+  // "<= 15%" is a stated maximum; anything else (e.g. an ambiguous sentence) gets a "?".
+  return /^\s*<=/.test(r.value) ? `≤${n}%` : `${n}%?`;
 };
 
 export const isAnonymous = (t: Target) =>

@@ -11,7 +11,7 @@ import { useLoad } from "@/hooks/useLoad";
 import { primePrep } from "@/hooks/usePrep";
 import { store } from "@/lib/store";
 import { evaluate, hasUnverified } from "@/lib/engine/evaluate";
-import { TARGETS, isPlaceholder, pageLimit, shortName, similarityLimit, typeText } from "@/lib/targets";
+import { TARGETS, isPlaceholder, pageLimit, shortName, similarityLimit, typeText, wordLimit } from "@/lib/targets";
 import { angka, hariLagi, tanggal } from "@/lib/format";
 import type { Target } from "@/lib/schema";
 
@@ -27,8 +27,9 @@ function ShellCard({ t, i, pages, maxLimit, selected, onPick }: {
   t: Target; i: number; pages?: number; maxLimit: number; selected: boolean; onPick: () => void;
 }) {
   const limit = pageLimit(t);
-  const f = fit(pages, limit);
   const sim = similarityLimit(t);
+  const words = limit ? null : wordLimit(t);
+  const f = words ? { tag: "Batas pakai kata", cls: "bg-busa text-tinta", over: 0 } : fit(pages, limit);
   return (
     <button type="button" data-target-card onClick={onPick} aria-pressed={selected}
       className={`touchable flex flex-col rounded-[18px] p-4 text-left ${selected ? "bg-koral-tint !shadow-[5px_6px_0_0_#2a1719]" : "bg-white"}`}>
@@ -42,8 +43,8 @@ function ShellCard({ t, i, pages, maxLimit, selected, onPick }: {
       </span>
       <span className="mt-4 grid grid-cols-2 gap-2">
         <span className="info-card px-2 py-2 text-center">
-          <span className="block text-xl font-extrabold">{limit ?? "?"}</span>
-          <span className="block text-xs font-bold text-tinta-soft">halaman maks.</span>
+          <span className="block text-xl font-extrabold">{limit ?? (words ? angka(words[1]) : "?")}</span>
+          <span className="block text-xs font-bold text-tinta-soft">{words ? "kata maks." : "halaman maks."}</span>
         </span>
         <span className="info-card px-2 py-2 text-center">
           <span className="block text-xl font-extrabold">{sim ?? "?"}</span>
@@ -93,8 +94,9 @@ export function CangkangClient({ manuscriptId }: { manuscriptId: string }) {
   }
 
   const f = target ? fit(pages, pageLimit(target)) : null;
+  const tw = target && !pageLimit(target) ? wordLimit(target) : null;
   const hint = target
-    ? `${f!.over > 0 ? `Pas setelah dipangkas ${f!.over} halaman.` : f!.tag === "Langsung muat" ? "Naskahmu langsung muat." : "Batas halaman belum diketahui."} ${isPlaceholder(target.checked_at) ? "Pedoman belum dicek." : `Pedoman dicek ${tanggal(target.checked_at)}.`}`
+    ? `${tw ? `Batasnya ${angka(tw[0])}–${angka(tw[1])} kata, bukan halaman.` : f!.over > 0 ? `Pas setelah dipangkas ${f!.over} halaman.` : f!.tag === "Langsung muat" ? "Naskahmu langsung muat." : "Batas halaman belum diketahui."} ${isPlaceholder(target.checked_at) ? "Pedoman belum dicek." : `Pedoman dicek ${tanggal(target.checked_at)}.`}`
     : "Pilih satu cangkang. Ukuran cangkang menunjukkan batas halamannya.";
 
   return (

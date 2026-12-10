@@ -24,6 +24,9 @@ export const ATTRIBUTE_LABEL: Record<string, string> = {
   similarity: "Similarity",
   ai_statement: "Pernyataan AI",
   language: "Bahasa naskah",
+  citation_style: "Gaya sitasi",
+  reference_mix: "Sumber rujukan",
+  title_words: "Panjang judul",
 };
 
 export const UNIT: Record<string, string> = {
@@ -49,10 +52,13 @@ export const CATEGORY_LABEL: Record<string, string> = {
 
 export const attrLabel = (a: string) => ATTRIBUTE_LABEL[a] ?? a;
 
+const LANGUAGE: Record<string, string> = { en: "Inggris", id: "Indonesia" };
+
 const withUnit = (attr: string, v: unknown) => {
   const u = UNIT[attr];
   const s = nilai(v);
   if (attr === "line_spacing" && typeof v === "number") return `${angka(v)} spasi`;
+  if (attr === "language" && typeof v === "string") return LANGUAGE[v] ?? v;
   return u ? `${s} ${u}` : s;
 };
 

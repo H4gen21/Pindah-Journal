@@ -141,10 +141,11 @@ describe("seed/rules.json", () => {
     const parsed = SeedFile.parse(seed);
     expect(parsed.targets.length).toBeGreaterThanOrEqual(2);
   });
-  it("SST UAI bottom-margin rules are flagged as a conflict", () => {
-    const sst = SeedFile.parse(seed).targets.find((t) => t.id === "t_sst_uai")!;
-    const fs = evaluate(sst.rules, M);
-    const c = fs.find((f) => f.reason === "conflict");
-    expect(c?.attribute).toBe("margins_cm.bottom");
+  it("every seed rule has a verbatim quote and an http source", () => {
+    for (const t of SeedFile.parse(seed).targets)
+      for (const r of t.rules) expect(hasEvidence(r), r.id).toBe(true);
+  });
+  it("seed targets have no conflicting rules", () => {
+    for (const t of SeedFile.parse(seed).targets) expect(findConflicts(t.rules).size, t.id).toBe(0);
   });
 });

@@ -144,7 +144,7 @@ export function TemuanClient({ manuscriptId, prepId, findingId }: { manuscriptId
                     <div>
                       <p className="text-sm font-bold text-tinta-soft">Naskahmu</p>
                       <p className="flex flex-wrap items-center gap-2 text-4xl font-extrabold text-koral-ink sm:text-5xl">
-                        {measuredText(f.attribute, measured)}
+                        {measuredText(f.attribute, measured, f.rule.operator)}
                         {f.attribute === "pages_estimate.value" && <Perkiraan />}
                       </p>
                       <ArrowDown aria-hidden className="my-3 rounded-full border-2 border-tinta" size={26} />

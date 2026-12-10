@@ -57,7 +57,8 @@ const withUnit = (attr: string, v: unknown) => {
 };
 
 /** Measured value as shown to the author. Page counts always carry "±". */
-export function measuredText(attr: string, v: unknown): string {
+export function measuredText(attr: string, v: unknown, operator?: string): string {
+  if (operator === "manual") return "Tidak terukur";
   if (attr === "pages_estimate.value" && typeof v === "number") return `±${angka(v, 0)} halaman`;
   if (Array.isArray(v) && UNIT[attr]) return `${v.length} ${UNIT[attr]}`;
   if (attr === "metadata_authors") return Array.isArray(v) && v.length ? `Ada nama (${v.length})` : "Tidak ada nama";
@@ -78,7 +79,10 @@ export function ruleText(rule: Pick<Rule, "attribute" | "operator" | "value">): 
     case "exists": return "wajib ada";
     case "not_exists": return a === "metadata_authors" ? "anonim (tanpa nama)" : "tidak boleh ada";
     case "matches": return `sesuai pola ${nilai(v)}`;
-    case "manual": return typeof v === "string" ? v : "dicek manual";
+    case "manual":
+      return typeof v === "string"
+        ? v.replace(/^\s*<=\s*/, "maks. ").replace(/^\s*>=\s*/, "min. ").replace(/^required$/i, "wajib ada")
+        : "dicek manual";
   }
 }
 

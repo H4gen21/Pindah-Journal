@@ -33,7 +33,7 @@ export function FindingRow({ f, href }: { f: Finding; href: string }) {
         </span>
         <span className="mt-1 block text-lg font-extrabold">{attrLabel(f.attribute)}</span>
         <span className="mt-0.5 flex flex-wrap items-center gap-x-2 text-sm">
-          <span className={f.result === "sesuai" ? "" : "text-tinta-soft line-through decoration-koral/70"}>{measuredText(f.attribute, measured)}</span>
+          <span className={f.result === "sesuai" ? "" : "text-tinta-soft line-through decoration-koral/70"}>{measuredText(f.attribute, measured, f.rule.operator)}</span>
           {f.result !== "sesuai" && (
             <>
               <ArrowRight aria-hidden size={14} />

@@ -5,7 +5,8 @@ const [outDir, size, docx, targetIdx = "0"] = process.argv.slice(2);
 const [width, height] = size.split("x").map(Number);
 const tag = `${width}`;
 const browser = await chromium.launch({ executablePath: "C:/Program Files/Google/Chrome/Application/chrome.exe" });
-const page = await browser.newPage({ viewport: { width, height } });
+const ctx = await browser.newContext({ viewport: { width, height }, permissions: ["clipboard-read", "clipboard-write"] });
+const page = await ctx.newPage();
 page.on("pageerror", (e) => console.log("pageerror:", e.message));
 page.on("console", (m) => m.type() === "error" && console.log("console:", m.text()));
 const shot = async (n) => { await page.waitForTimeout(500); await page.screenshot({ path: `${outDir}/${tag}-${n}.png` }); console.log("shot", n, page.url()); };
@@ -61,10 +62,13 @@ if (page.url().includes("temuan")) await step("temuan", async () => {
 if (page.url().includes("kirim")) await step("kirim", async () => {
   await page.waitForLoadState("networkidle");
   await shot("10-kirim");
+  await page.getByLabel("Nama penulis").fill("Penulis Satu, Penulis Dua");
   const salin = page.getByRole("button", { name: /^Salin/ });
   const n = await salin.count();
   for (let i = 0; i < n; i++) { const b = page.getByRole("button", { name: /^Salin/ }).first(); if (await b.count()) { await b.click(); await page.waitForTimeout(200); } }
   await shot("10-kirim-salin");
+  const sentBtn = page.getByRole("button", { name: /Tandai terkirim/ });
+  if (await sentBtn.count()) { await sentBtn.click(); await shot("10-terkirim"); }
 });
 await page.goto("http://localhost:3300/beranda", { waitUntil: "networkidle" });
 await shot("01-beranda-after");

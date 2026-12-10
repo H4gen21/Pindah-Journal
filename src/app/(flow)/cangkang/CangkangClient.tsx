@@ -113,10 +113,7 @@ export function CangkangClient({ manuscriptId }: { manuscriptId: string }) {
       ) : <Button size="lg" variant="locked">Pilih cangkang dulu</Button>}
     >
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <h2 className="flex flex-wrap items-baseline gap-x-3 text-2xl font-extrabold">
-          {shown.length} cangkang cocok
-          <span className="text-sm font-bold text-laut">Ukuran cangkang = batas halaman</span>
-        </h2>
+        <h2 className="text-2xl font-extrabold">{shown.length} cangkang cocok</h2>
         <label className="touchable flex h-12 w-full items-center gap-2 rounded-[12px] bg-white px-4 sm:w-[300px]">
           <Search aria-hidden size={18} />
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Cari jurnal atau konferensi lain"

@@ -114,12 +114,7 @@ export function BerandaClient() {
       </section>
 
       <section className="dotted mx-auto max-w-[1200px] px-5 pb-12 pt-6 sm:px-10" aria-labelledby="naskahku">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-          <h2 id="naskahku" className="text-xl font-extrabold">Naskahku</h2>
-          <span className="flex items-center gap-2 text-sm font-bold text-laut">
-            <Umang pose="ngintip" size={22} /> Wajah Umang = statusnya
-          </span>
-        </div>
+        <h2 id="naskahku" className="mb-4 text-xl font-extrabold">Naskahku</h2>
 
         {loading && (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" aria-busy>

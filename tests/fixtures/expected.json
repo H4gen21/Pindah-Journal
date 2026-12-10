@@ -1,0 +1,20 @@
+{
+  "_how": "One entry per file in test-docs/. Fill values by checking the file in Word. Leave \"TODO\" to skip a value. Pages may differ by ±1.",
+  "contoh-naskah.docx": {
+    "page_size": "TODO",
+    "margins_cm.top": "TODO",
+    "margins_cm.bottom": "TODO",
+    "margins_cm.left": "TODO",
+    "margins_cm.right": "TODO",
+    "columns": "TODO",
+    "body_font.family": "TODO",
+    "body_font.size_pt": "TODO",
+    "line_spacing": "TODO",
+    "pages_estimate.value": "TODO",
+    "words.abstract": "TODO",
+    "keywords": "TODO",
+    "references": "TODO",
+    "figures": "TODO",
+    "tables": "TODO"
+  }
+}

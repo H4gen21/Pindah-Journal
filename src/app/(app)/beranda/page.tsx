@@ -1,3 +1,7 @@
-export default function Beranda() {
-  return <main className="p-10 text-3xl font-extrabold">Beranda</main>;
+import { BerandaClient } from "./BerandaClient";
+
+export const metadata = { title: "Beranda · Pindah Jurnal" };
+
+export default function Page() {
+  return <BerandaClient />;
 }

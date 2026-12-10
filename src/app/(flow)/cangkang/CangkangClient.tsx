@@ -8,6 +8,7 @@ import { Segera, UnverifiedBanner } from "@/components/ui/bits";
 import { ShellArt } from "@/components/targets/ShellArt";
 import { Umang } from "@/components/umang/Umang";
 import { useLoad } from "@/hooks/useLoad";
+import { primePrep } from "@/hooks/usePrep";
 import { store } from "@/lib/store";
 import { evaluate, hasUnverified } from "@/lib/engine/evaluate";
 import { TARGETS, isPlaceholder, pageLimit, shortName, similarityLimit, typeText } from "@/lib/targets";
@@ -75,6 +76,7 @@ export function CangkangClient({ manuscriptId }: { manuscriptId: string }) {
     const prep = await store.createPreparation({
       manuscript_id: manuscriptId, version_id: data.v.id, target_id: target.id, findings,
     });
+    primePrep({ prep, version: data.v, manuscript: data.m });
     router.push(`/naskah/${manuscriptId}/persiapan/${prep.id}/laporan`);
   }
 

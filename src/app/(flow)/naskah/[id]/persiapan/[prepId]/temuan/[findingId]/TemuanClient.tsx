@@ -1,5 +1,4 @@
 "use client";
-import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowDown, ArrowRight, BookOpen, Check, ExternalLink, Pencil, Quote } from "lucide-react";
 import { FlowShell } from "@/components/layout/FlowShell";
@@ -44,7 +43,6 @@ function Evidence({ rule, targetName }: { rule: Rule; targetName: string }) {
 }
 
 export function TemuanClient({ manuscriptId, prepId, findingId }: { manuscriptId: string; prepId: string; findingId: string }) {
-  const router = useRouter();
   const { prep, target, loading, missing, save } = usePrep(prepId);
   const [flipped, setFlipped] = useState(false);
   const [correcting, setCorrecting] = useState(false);
@@ -53,9 +51,16 @@ export function TemuanClient({ manuscriptId, prepId, findingId }: { manuscriptId
   const [leaving, setLeaving] = useState(false);
   const noteRef = useRef<HTMLTextAreaElement>(null);
   const base = `/naskah/${manuscriptId}/persiapan/${prepId}`;
+  const [currentId, setCurrentId] = useState(findingId);
+  const go = (id: string) => {
+    setCurrentId(id);
+    setFlipped(false);
+    setCorrecting(false);
+    window.history.replaceState(null, "", `${base}/temuan/${id}`);
+  };
 
   const queue = useMemo(() => (prep ? reviewable(prep) : []), [prep]);
-  const idx = Math.max(0, queue.findIndex((f) => f.id === findingId));
+  const idx = Math.max(0, queue.findIndex((f) => f.id === currentId));
   const f = queue[idx];
   const done = queue.filter((q) => q.decision !== "none").length;
   const left = queue.length - done;
@@ -68,12 +73,13 @@ export function TemuanClient({ manuscriptId, prepId, findingId }: { manuscriptId
         return;
       }
       if (e.key === "Escape") { setFlipped(false); setCorrecting(false); }
-      if (e.key === "ArrowRight" && queue[idx + 1]) router.replace(`${base}/temuan/${queue[idx + 1].id}`);
-      if (e.key === "ArrowLeft" && queue[idx - 1]) router.replace(`${base}/temuan/${queue[idx - 1].id}`);
+      if (e.key === "ArrowRight" && queue[idx + 1]) go(queue[idx + 1].id);
+      if (e.key === "ArrowLeft" && queue[idx - 1]) go(queue[idx - 1].id);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [idx, queue, base, router]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [idx, queue]);
 
   if (loading) return <div className="min-h-dvh bg-busa" aria-busy />;
   if (missing || !prep || !target || !f) {
@@ -105,7 +111,7 @@ export function TemuanClient({ manuscriptId, prepId, findingId }: { manuscriptId
       setLeaving(false);
       setFlipped(false);
       setReaction(null);
-      if (nextOpen) router.replace(`${base}/temuan/${nextOpen.id}`);
+      if (nextOpen) go(nextOpen.id);
     }, 650);
   }
 
@@ -130,8 +136,8 @@ export function TemuanClient({ manuscriptId, prepId, findingId }: { manuscriptId
           <div className="relative w-full max-w-[640px]">
             <div aria-hidden className="absolute inset-0 translate-x-2 translate-y-3 rotate-1 rounded-[22px] border border-garis bg-ombak-tint" />
             <div aria-hidden className="absolute inset-0 -translate-x-1 translate-y-2 -rotate-1 rounded-[22px] border border-garis bg-[#f7ecd8]" />
-            <article aria-live="polite"
-              className={`relative min-h-[320px] rounded-[22px] border-2 border-tinta p-6 transition-all duration-500 sm:p-7 ${
+            <article key={f.id} aria-live="polite"
+              className={`card-in relative min-h-[320px] rounded-[22px] border-2 border-tinta p-6 transition-all duration-500 sm:p-7 ${
                 leaving ? (reaction === "Sip!" ? "translate-x-[60%] rotate-6 opacity-0" : "-translate-x-[60%] -rotate-6 opacity-0") : ""
               } ${flipped ? "bg-laut text-white" : "bg-white"}`}>
               {!flipped ? (
@@ -217,7 +223,7 @@ export function TemuanClient({ manuscriptId, prepId, findingId }: { manuscriptId
               const st = STATUS(q, cur);
               return (
                 <li key={q.id}>
-                  <button type="button" onClick={() => router.replace(`${base}/temuan/${q.id}`)} aria-current={cur ? "true" : undefined}
+                  <button type="button" onClick={() => go(q.id)} aria-current={cur ? "true" : undefined}
                     className={`flex w-full items-center gap-3 rounded-[12px] border-2 px-3 py-2.5 text-left ${
                       cur ? "border-tinta bg-busa" : "border-garis bg-[#faf7f4]"}`}>
                     <span className={`grid size-7 shrink-0 place-items-center rounded-full border-2 text-sm font-extrabold ${

@@ -4,7 +4,7 @@
 - [x] 2. `lib/schema.ts` (Zod) + rule engine (`lib/engine/*`) with table-driven tests
 - [x] 3. .docx measurer (`lib/measure/*`, `workers/measure.worker.ts`) with tests
 - [x] 4. Store (IndexedDB) + app shell + 01 Beranda
-- [ ] 5. 02 Unggah naskah
+- [x] 5. 02 Unggah naskah
 - [ ] 6. 03 Pilih cangkang baru
 - [ ] 7. 04 Laporan Kesiapan
 - [ ] 8. 05 Tinjau temuan

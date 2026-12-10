@@ -1,5 +1,5 @@
 // Paragraph model: text, headings, sections, abstract, keywords, references, captions.
-import { all, attr, children, first } from "./xml";
+import { all, attr, children, first, hasAncestor } from "./xml";
 import { resolve, runFont, runSize, lineOf, type Styles } from "./styles";
 
 export interface Para {
@@ -59,7 +59,7 @@ export function readParagraphs(doc: Document, st: Styles): Para[] {
       if (hasAncestor(r, "w:txbxContent")) continue;
       const rPr = children(r, "w:rPr")[0] ?? null;
       let t = "";
-      for (const node of Array.from(r.children)) {
+      for (const node of children(r)) {
         if (node.tagName === "w:t") t += node.textContent ?? "";
         else if (node.tagName === "w:tab") t += " ";
         else if (node.tagName === "w:br" || node.tagName === "w:cr") t += " ";
@@ -89,14 +89,6 @@ export function readParagraphs(doc: Document, st: Styles): Para[] {
   return out;
 }
 
-function hasAncestor(el: Element, qname: string): boolean {
-  let cur = el.parentElement;
-  while (cur) {
-    if (cur.tagName === qname) return true;
-    cur = cur.parentElement;
-  }
-  return false;
-}
 
 export interface TextInfo {
   title: string | null;

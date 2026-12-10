@@ -36,10 +36,14 @@ export function runMeasure(
       else {
         worker.terminate();
         if (m.type === "done") resolve({ ...m.result, hash: m.hash });
-        else reject({ code: m.code, message: FAIL_TEXT[m.code as MeasureFail["code"]] ?? m.message } as MeasureFail);
+        else {
+          console.error("measure failed:", m.code, m.message);
+          reject({ code: m.code, message: FAIL_TEXT[m.code as MeasureFail["code"]] ?? m.message } as MeasureFail);
+        }
       }
     };
-    worker.onerror = () => {
+    worker.onerror = (ev) => {
+      console.error("measure worker crashed:", ev.message);
       worker.terminate();
       reject({ code: "corrupt", message: FAIL_TEXT.corrupt } as MeasureFail);
     };

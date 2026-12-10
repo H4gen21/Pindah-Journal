@@ -1,7 +1,7 @@
 // Reads a .docx (ZIP of XML) into Measurements. No AI, no network.
 import JSZip from "jszip";
 import type { Measurements, PackSource } from "@/lib/schema";
-import { all, first, num, parseXml } from "./xml";
+import { all, first, num, parentOf, parseXml } from "./xml";
 import { readSection } from "./section";
 import { readStyles } from "./styles";
 import { readParagraphs, readText } from "./text";
@@ -37,7 +37,7 @@ export async function measureDocx(
     return f ? parseXml(await f.async("string")) : null;
   };
   const doc = await read("word/document.xml");
-  if (!doc || first(doc, "parsererror")) throw new MeasureError("corrupt", "Isi berkas rusak atau bukan dokumen Word.");
+  if (!doc) throw new MeasureError("corrupt", "Isi berkas rusak atau bukan dokumen Word.");
 
   onStage("halaman");
   const section = readSection(doc);
@@ -64,7 +64,7 @@ export async function measureDocx(
 
   onStage("isi");
   const drawings = all(doc, "w:drawing").length + all(doc, "w:pict").length;
-  const tablesXml = all(doc, "w:tbl").filter((t) => !t.parentElement || t.parentElement.tagName === "w:body").length;
+  const tablesXml = all(doc, "w:tbl").filter((t) => parentOf(t)?.tagName === "w:body").length;
   const figures = text.figure_captions || drawings;
   const tables = Math.max(text.table_captions, tablesXml);
   const warnings: string[] = [];

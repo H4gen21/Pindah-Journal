@@ -18,6 +18,9 @@ self.onmessage = async (e: MessageEvent<WorkerIn>) => {
     post({ type: "done", result, hash });
   } catch (err) {
     if (err instanceof MeasureError) post({ type: "error", code: err.code, message: err.message });
-    else post({ type: "error", code: "corrupt", message: "Berkas tidak bisa dibaca." });
+    else {
+      console.error("measure worker:", err);
+      post({ type: "error", code: "corrupt", message: String((err as Error)?.message ?? err) });
+    }
   }
 };

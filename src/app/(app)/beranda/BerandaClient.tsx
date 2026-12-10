@@ -91,13 +91,13 @@ export function BerandaClient() {
               </span>
             </div>
           </div>
-          <div className="touchable mt-6 flex max-w-[560px] items-center gap-4 rounded-[16px] bg-white p-4">
+          <div className="touchable mt-6 flex max-w-[560px] flex-wrap items-center gap-4 rounded-[16px] bg-white p-4">
             <span className="grid size-12 shrink-0 place-items-center rounded-[12px] bg-koral-tint"><Shell aria-hidden size={24} /></span>
             <div className="min-w-0 flex-1">
               <p className="text-lg font-extrabold">Naskah ditolak?</p>
               <p className="text-tinta-soft">Carikan cangkang baru</p>
             </div>
-            <ButtonLink href="/unggah" variant="secondary">Ayo pindah <ArrowRight aria-hidden size={18} /></ButtonLink>
+            <ButtonLink href="/unggah" variant="secondary" className="w-full sm:w-auto">Ayo pindah <ArrowRight aria-hidden size={18} /></ButtonLink>
           </div>
         </div>
         <Umang pose="halo" size={230} className="absolute bottom-10 right-[6%] z-10 hidden md:block" />

@@ -100,7 +100,7 @@ export function KirimClient({ manuscriptId, prepId }: { manuscriptId: string; pr
         <Button size="lg" onClick={markSent} icon={<Send aria-hidden size={20} />}>Tandai terkirim</Button>
       )}
     >
-      <div className="grid gap-6 lg:grid-cols-[380px_1fr]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[380px_1fr]">
         <div className="flex flex-col gap-4">
           <div className="info-card rounded-[16px] p-5">
             <div className="flex items-start justify-between gap-3">

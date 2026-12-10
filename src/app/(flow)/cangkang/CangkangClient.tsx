@@ -126,7 +126,7 @@ export function CangkangClient({ manuscriptId }: { manuscriptId: string }) {
         </p>
       )}
 
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {shown.map((t) => (
           <ShellCard key={t.id} t={t} i={TARGETS.indexOf(t)} pages={pages} maxLimit={maxLimit}
             selected={picked === t.id} onPick={() => setPicked(t.id)} />

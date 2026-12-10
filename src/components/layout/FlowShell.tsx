@@ -16,14 +16,14 @@ function Stepper({ current }: { current: Step }) {
         return (
           <li key={label} className="flex items-center gap-1.5 sm:gap-2" aria-current={here ? "step" : undefined}>
             {i > 0 && (
-              <span aria-hidden className={`h-0 w-4 border-t-2 sm:w-7 ${n <= current ? "border-ombak" : "border-dashed border-white/40"}`} />
+              <span aria-hidden className={`h-0 w-2.5 border-t-2 sm:w-7 ${n <= current ? "border-ombak" : "border-dashed border-white/40"}`} />
             )}
-            <span className={`flex items-center gap-2 rounded-full ${here ? "bg-black/25 py-1 pl-1 pr-3" : ""}`}>
+            <span className={`flex items-center gap-2 rounded-full ${here ? "bg-black/25 p-1 sm:pr-3" : ""}`}>
               <span className={`grid size-7 shrink-0 place-items-center rounded-full text-sm font-extrabold ${
                 done ? "border-2 border-tinta bg-ombak text-tinta" : here ? "border-2 border-tinta bg-mentari text-tinta" : "border-2 border-white/70 text-white"}`}>
                 {done ? <Check aria-hidden size={16} strokeWidth={3.5} /> : n}
               </span>
-              <span className={`text-sm font-extrabold text-white ${here ? "" : "hidden xl:inline"}`}>
+              <span className={`text-sm font-extrabold text-white ${here ? "hidden sm:inline" : "hidden xl:inline"}`}>
                 {label}<span className="sr-only">{done ? " (selesai)" : here ? " (sekarang)" : ""}</span>
               </span>
             </span>
@@ -82,16 +82,17 @@ export function FlowShell({
         </div>
       </header>
 
-      <main className="dotted mx-auto w-full max-w-[1280px] flex-1 px-5 pb-32 pt-6 sm:px-10">
+      <main className="dotted mx-auto w-full max-w-[1280px] flex-1 px-4 pb-32 pt-6 sm:px-10">
+        <p className="mb-4 flex items-start gap-2 text-sm font-bold sm:hidden"><UmangAvatar pose={hintPose} size={32} /> <span className="pt-1">{hint}</span></p>
         {banner && <div className="mb-5">{banner}</div>}
         {children}
       </main>
 
       <footer className="fixed inset-x-0 bottom-0 z-20 border-t-2 border-tinta bg-white pb-[env(safe-area-inset-bottom)]">
         <div className="mx-auto flex max-w-[1280px] items-center gap-4 px-5 py-3 sm:px-10 sm:py-4">
-          <UmangAvatar pose={hintPose} />
-          <p className="line-clamp-2 min-w-0 flex-1 text-sm font-bold sm:text-base">{hint}</p>
-          <div className="shrink-0">{action}</div>
+          <span className="hidden sm:inline-flex"><UmangAvatar pose={hintPose} /></span>
+          <p className="hidden min-w-0 flex-1 text-base font-bold sm:line-clamp-2">{hint}</p>
+          <div className="flex-1 sm:flex-none [&>*]:w-full sm:[&>*]:w-auto">{action}</div>
         </div>
       </footer>
     </div>

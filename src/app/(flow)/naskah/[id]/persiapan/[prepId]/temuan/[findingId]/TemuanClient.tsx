@@ -124,7 +124,7 @@ export function TemuanClient({ manuscriptId, prepId, findingId }: { manuscriptId
         <ButtonLink href={`${base}/kirim`} size="lg">Kemas dan kirim <ArrowRight aria-hidden size={20} /></ButtonLink>
       ) : <Button size="lg" variant="locked">Tinjau {left} temuan lagi</Button>}
     >
-      <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_360px]">
         <div className="flex flex-col items-center">
           {/* Stacked card */}
           <div className="relative w-full max-w-[640px]">

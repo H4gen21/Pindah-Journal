@@ -17,7 +17,9 @@ NOT today: Supabase, auth, live AI, Cari Rujukan, Pola Diterima, Bantu Pangkas A
 ## Stack for today
 - Next.js (App Router) + TypeScript + Tailwind. `pnpm`.
 - All data client-side: seed JSON imported at build time, user state in IndexedDB (`idb-keyval`). Keep a `lib/store.ts` interface so Supabase can replace it later.
-- .docx parsing: JSZip + DOMParser inside `workers/measure.worker.ts`. The file NEVER leaves the browser. Never send it anywhere.
+- .docx parsing: JSZip + `@xmldom/xmldom` (Web Workers have no DOMParser) inside `src/workers/measure.worker.ts`; logic in `src/lib/measure/`. The file NEVER leaves the browser. Never send it anywhere.
+- Tailwind v4: tokens live in `src/app/globals.css` (`@theme`), not a tailwind.config.ts.
+- Dev helpers: `node scripts/flow.mjs <outDir> 1280x832 <file.docx> [targetIndex]` walks the happy path in local Chrome and screenshots each screen (dev server on :3300).
 - Zod schemas in `lib/schema.ts` for Measurements, Rule, Finding. Shapes are in TECH_SPEC "Key payloads" and "Rule shape".
 - Vitest for parser + rule engine.
 

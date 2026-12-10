@@ -79,7 +79,7 @@ export function LaporanClient({ manuscriptId, prepId }: { manuscriptId: string; 
         <ButtonLink href={`${base}/kirim`} size="lg">Kemas dan kirim <ArrowRight aria-hidden size={20} /></ButtonLink>
       )}
     >
-      <div className="grid gap-6 lg:grid-cols-[380px_1fr]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[380px_1fr]">
         <div className="flex flex-col gap-4">
           <div className="info-card flex items-center gap-4 rounded-[16px] p-4">
             <ShellArt index={TARGETS.indexOf(target)} scale={0.9} className="h-14 w-16 shrink-0" />

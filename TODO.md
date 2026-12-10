@@ -9,4 +9,4 @@
 - [x] 7. 04 Laporan Kesiapan
 - [x] 8. 05 Tinjau temuan
 - [x] 9. 10 Kemas dan kirim
-- [ ] 10. Usable at 390 px
+- [x] 10. Usable at 390 px

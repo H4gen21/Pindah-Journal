@@ -5,7 +5,7 @@
 - [x] 3. .docx measurer (`lib/measure/*`, `workers/measure.worker.ts`) with tests
 - [x] 4. Store (IndexedDB) + app shell + 01 Beranda
 - [x] 5. 02 Unggah naskah
-- [ ] 6. 03 Pilih cangkang baru
+- [x] 6. 03 Pilih cangkang baru
 - [ ] 7. 04 Laporan Kesiapan
 - [ ] 8. 05 Tinjau temuan
 - [ ] 9. 10 Kemas dan kirim

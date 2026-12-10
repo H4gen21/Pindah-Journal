@@ -1,0 +1,47 @@
+{
+  "_README": "PLACEHOLDER RULES. Every rule has verify:true. Before the demo, open each target's real author guideline, replace value/quote/source_url/section with the exact text, set checked_at to the day you checked, then set verify:false. The app must show a 'Contoh data, belum diverifikasi' banner while any rule has verify:true.",
+  "targets": [
+    {
+      "id": "t_comtech",
+      "name": "ComTech: Computer, Mathematics and Engineering Applications",
+      "type": "journal",
+      "portal": "ojs",
+      "guideline_url": "TODO: paste ComTech author guideline URL",
+      "sinta_rank": "TODO",
+      "checked_at": "TODO",
+      "rules": [
+        { "id": "r_ct_01", "category": "format", "attribute": "page_size", "operator": "eq", "value": "A4", "quote": "TODO: exact sentence", "source_url": "TODO", "section": "TODO", "checked_at": "TODO", "version": 1, "origin": "curated", "verify": true },
+        { "id": "r_ct_02", "category": "format", "attribute": "body_font.family", "operator": "eq", "value": "Times New Roman", "quote": "TODO", "source_url": "TODO", "section": "TODO", "checked_at": "TODO", "version": 1, "origin": "curated", "verify": true },
+        { "id": "r_ct_03", "category": "format", "attribute": "body_font.size_pt", "operator": "eq", "value": 12, "quote": "TODO", "source_url": "TODO", "section": "TODO", "checked_at": "TODO", "version": 1, "origin": "curated", "verify": true },
+        { "id": "r_ct_04", "category": "format", "attribute": "line_spacing", "operator": "eq", "value": 1.0, "quote": "TODO", "source_url": "TODO", "section": "TODO", "checked_at": "TODO", "version": 1, "origin": "curated", "verify": true },
+        { "id": "r_ct_05", "category": "format", "attribute": "margins_cm.top", "operator": "between", "value": [2.5, 3], "quote": "TODO", "source_url": "TODO", "section": "TODO", "checked_at": "TODO", "version": 1, "origin": "curated", "verify": true },
+        { "id": "r_ct_06", "category": "panjang", "attribute": "pages_estimate.value", "operator": "lte", "value": 12, "quote": "TODO", "source_url": "TODO", "section": "TODO", "checked_at": "TODO", "version": 1, "origin": "curated", "verify": true },
+        { "id": "r_ct_07", "category": "panjang", "attribute": "words.abstract", "operator": "lte", "value": 250, "quote": "TODO", "source_url": "TODO", "section": "TODO", "checked_at": "TODO", "version": 1, "origin": "curated", "verify": true },
+        { "id": "r_ct_08", "category": "struktur", "attribute": "keywords", "operator": "between", "value": [3, 5], "quote": "TODO", "source_url": "TODO", "section": "TODO", "checked_at": "TODO", "version": 1, "origin": "curated", "verify": true },
+        { "id": "r_ct_09", "category": "struktur", "attribute": "references", "operator": "gte", "value": 20, "quote": "TODO", "source_url": "TODO", "section": "TODO", "checked_at": "TODO", "version": 1, "origin": "curated", "verify": true },
+        { "id": "r_ct_10", "category": "administrasi", "attribute": "similarity", "operator": "manual", "value": "<= 20%", "quote": "TODO", "source_url": "TODO", "section": "TODO", "checked_at": "TODO", "version": 1, "origin": "curated", "verify": true }
+      ]
+    },
+    {
+      "id": "t_sst_uai",
+      "name": "SST UAI (TODO: full journal name from Lampiran 1)",
+      "type": "journal",
+      "portal": "ojs",
+      "guideline_url": "TODO: paste SST UAI author guideline URL",
+      "sinta_rank": "TODO",
+      "checked_at": "TODO",
+      "rules": [
+        { "id": "r_su_01", "category": "format", "attribute": "page_size", "operator": "eq", "value": "A4", "quote": "TODO", "source_url": "TODO", "section": "TODO", "checked_at": "TODO", "version": 1, "origin": "curated", "verify": true },
+        { "id": "r_su_02", "category": "format", "attribute": "columns", "operator": "eq", "value": 2, "quote": "TODO", "source_url": "TODO", "section": "TODO", "checked_at": "TODO", "version": 1, "origin": "curated", "verify": true },
+        { "id": "r_su_03", "category": "format", "attribute": "body_font.size_pt", "operator": "eq", "value": 10, "quote": "TODO", "source_url": "TODO", "section": "TODO", "checked_at": "TODO", "version": 1, "origin": "curated", "verify": true },
+        { "id": "r_su_04", "category": "format", "attribute": "margins_cm.bottom", "operator": "between", "value": [3, 4], "quote": "TODO", "source_url": "TODO", "section": "TODO", "checked_at": "TODO", "version": 1, "origin": "curated", "verify": true },
+        { "id": "r_su_05", "category": "format", "attribute": "margins_cm.bottom", "operator": "eq", "value": 2.5, "quote": "TODO: second rule on the same attribute, kept on purpose to demo the E1 conflict", "source_url": "TODO", "section": "TODO", "checked_at": "TODO", "version": 1, "origin": "curated", "verify": true },
+        { "id": "r_su_06", "category": "panjang", "attribute": "pages_estimate.value", "operator": "lte", "value": 6, "quote": "TODO", "source_url": "TODO", "section": "TODO", "checked_at": "TODO", "version": 1, "origin": "curated", "verify": true },
+        { "id": "r_su_07", "category": "panjang", "attribute": "words.abstract", "operator": "lte", "value": 200, "quote": "TODO", "source_url": "TODO", "section": "TODO", "checked_at": "TODO", "version": 1, "origin": "curated", "verify": true },
+        { "id": "r_su_08", "category": "struktur", "attribute": "abstract_count", "operator": "eq", "value": 2, "condition": { "attribute": "language", "operator": "eq", "value": "id" }, "quote": "TODO", "source_url": "TODO", "section": "TODO", "checked_at": "TODO", "version": 1, "origin": "curated", "verify": true },
+        { "id": "r_su_09", "category": "administrasi", "attribute": "ai_statement", "operator": "manual", "value": "required", "quote": "TODO", "source_url": "TODO", "section": "TODO", "checked_at": "TODO", "version": 1, "origin": "curated", "verify": true },
+        { "id": "r_su_10", "category": "administrasi", "attribute": "metadata_authors", "operator": "not_exists", "value": null, "quote": "TODO", "source_url": "TODO", "section": "TODO", "checked_at": "TODO", "version": 1, "origin": "curated", "verify": true }
+      ]
+    }
+  ]
+}
